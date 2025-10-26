@@ -13,18 +13,19 @@ import org.springframework.web.client.RestTemplate;
 @Service
 public class OrderService {
 
-    @Autowired
-    private OrderRepo orderRepo;
+    private final OrderRepo orderRepo;
+
+    private final SequenceGenerator sequenceGenerator;
+
+    private final RestTemplate restTemplate;
+
+    private final OrderMapper orderMapper;
 
     @Autowired
-    SequenceGenerator sequenceGenerator;
-
-    @Autowired
-    private RestTemplate restTemplate;
-
-    private OrderMapper orderMapper;
-
-    public OrderService(OrderMapper orderMapper) {
+    public OrderService(OrderRepo orderRepo, SequenceGenerator sequenceGenerator, RestTemplate restTemplate, OrderMapper orderMapper) {
+        this.orderRepo = orderRepo;
+        this.sequenceGenerator = sequenceGenerator;
+        this.restTemplate = restTemplate;
         this.orderMapper = orderMapper;
     }
 
